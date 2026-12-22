@@ -299,7 +299,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(-
 <script>
 const EN = (() => { try { return localStorage.getItem('modly-lang') !== 'lt'; } catch (_) { return true; } })();
 // multiplayer: if this browser still holds a friend's world (the tab was closed in a room), bring back your own world first
-try { const bk = localStorage.getItem('modly-mpbackup'); if (bk && !sessionStorage.getItem('modly-mpworld')) { const re = /^modly-(quest(?!8$)\d+|secret\d+|family|god|teainv|halloween|visited|phone-read2?|thundermet|timemet|catspots|gatetold|spidertaken|spiderdoor|dragonburns|fishgift|farm|ccjet|myplanet|myfloor|folk|houses)$/;
+try { const bk = localStorage.getItem('modly-mpbackup'); if (bk && !sessionStorage.getItem('modly-mpworld')) { const re = /^modly-(quest(?!8$)\d+|secret\d+|family|god|teainv|halloween|xmas|visited|phone-read2?|thundermet|timemet|catspots|gatetold|spidertaken|spiderdoor|dragonburns|fishgift|farm|ccjet|myplanet|myfloor|folk|houses)$/;
   const del = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (re.test(k)) del.push(k); } del.forEach(k => localStorage.removeItem(k)); const o = JSON.parse(bk); for (const k in o) localStorage.setItem(k, o[k]); localStorage.removeItem('modly-mpbackup'); } } catch (_) { }
 // On "My planet" the powers (1 fireball, 2 teleport, 3 lightning, 4 sword, 5 portal) do not work: the number keys only choose blocks.
 // (this listener is the very first one, so it runs before every power key listener)
@@ -16067,7 +16067,7 @@ function godTest(n) { if (typeof Q29 !== 'undefined') { Q29.stage = 'done'; save
     if (Date.now() > Date.UTC(2026, 10, 30)) return true;
     setTimeout(() => { try { hideCard(); if (typeof Q29 !== 'undefined' && Q29.stage !== 'done') { Q29.stage = 'done'; saveQ29(); } TEA.invited = true; localStorage.setItem('modly-teainv', '1'); if (GOD.stage === 'void') { GOD.stage = 'none'; GOD.lights = []; saveGod(); } transitioning = true; fadeTo(() => { transitioning = false; enterTea(); }); } catch (e) { console.error(e); } }, 700);
     return true; }); }
-// ================= HALLOWEEN UPDATE 🎃 =================
+// ================= (old) HALLOWEEN 🎃 – it is over; only its costume and 2 cars stay for the players who won them =================
 // Everywhere: glowing jack-o'-lanterns, bats, little ghosts and a purple glow.
 // Secrets (hints on the board "🎃 Helovino paslaptys" next to the start in the city):
 //  • costume PUMPKIN HEAD – collect 10 glowing candies hidden all over the planet,
@@ -16112,7 +16112,7 @@ function hwCandy() {
 }
 // ---------- the costume ----------
 SKINS.push({ id: 'pumpkin', name: hL('Moliūgagalvis', 'Pumpkin Head'), desc: hL('Šviečianti moliūgo galva su išpjaustytu veidu ir oranžinis apsiaustas. Helovino paslaptis!', 'A glowing pumpkin head with a carved face and an orange cape. A Halloween secret!'), price: -1, body: '#ff8a1a', hat: '#ff8a1a', secret: true,
-  hint: hL('Sako, kad planetoje paslėpta 10 šviečiančių saldainių…', 'They say 10 glowing candies are hidden on the planet…') });
+  hint: hL('Helovino paslaptis (2026)', 'A Halloween secret (2026)') });
 { const _bs = buildSkin; buildSkin = (id, g) => { _bs(id, g); if (id === 'pumpkin') { const p = hwPumpkin(0.86); p.position.set(0, 1.44, 0.02); g.add(p); const cape = S(G.box, mat(0x2a1a3a), 0.6, 0.9, 0.04, 0, 1.15, -0.2); cape.rotation.x = 0.15; g.add(cape); } }; }
 // ---------- the two secret cars ----------
 CARS.push({ id: 'pumpkincar', secret: true, name: hL('Moliūgų karieta', 'Pumpkin Carriage'), desc: hL('Didžiulis šviečiantis moliūgas ant ratų. Rastas Grybų Karalystėje.', 'A giant glowing pumpkin on wheels. Found in the Mushroom Kingdom.'), top: 28, accel: 15, turn: 2.0, len: 4, wid: 2.4, cam: 11, seat: [0, 1.25, -0.3], trick: 'horn', trickName: hL((EN?"honk":'pyptelėti'), 'honk'),
@@ -16130,150 +16130,216 @@ CARS.push({ id: 'ghostcar', secret: true, name: hL('Vaiduoklių mašina', 'Ghost
   : id === 'ghostcar' ? `<svg viewBox="0 0 100 60" aria-hidden="true"><rect x="0" y="55" width="100" height="5" fill="#4d525e"/><path d="M12 44 L12 30 Q16 14 50 14 Q84 14 88 30 L88 44 Z" fill="#eef2ff" opacity=".8"/><circle cx="62" cy="28" r="4" fill="#1a1a2a"/><circle cx="76" cy="28" r="4" fill="#1a1a2a"/><circle cx="28" cy="48" r="7" fill="#bfc8e8"/><circle cx="72" cy="48" r="7" fill="#bfc8e8"/></svg>` : _c(id); }
 function hwGiveCar(id, name) { if (!garage.includes(id)) { garage.push(id); saveGarage(); } [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.2, { type: 'triangle', vol: 0.06, when: i * 0.08 }));
   bigBanner(hL('SLAPTA MAŠINA! 🎃', 'SECRET CAR! 🎃'), hL(`${name} – tavo garaže! Spausk F ir išsirink`, `${name} – in your garage! Press F and choose it`)); }
+// ================= CHRISTMAS UPDATE 🎄 (until 10 January 2027) =================
+// Halloween is over. Until the end of 10 January 2027 the whole game is Christmas: a snowy winter evening, falling snow,
+// Christmas trees with lights and a star, presents, snowmen, coloured lights on the houses, Santa's sleighs flying in the sky,
+// and every person wears a Santa hat. Secrets (the board "🎄 Kalėdų paslaptys" next to the start in the city):
+//  • costume SANTA CLAUS – collect 10 glowing presents hidden all over the planet,
+//  • car SANTA'S SLEIGH – find the GIANT CHRISTMAS TREE on the Ice Island and press E,
+//  • car SNOWMAN CAR – catch (touch) the 6 lost elves, one in every land outside the city.
+// After the update ends everything goes back to normal (the costume and cars you won stay yours).
+const XMAS_END = new Date(2027, 0, 11, 0, 0, 0).getTime();
+const XMAS = (() => { try { const f = localStorage.getItem('modly-xmas-force'); if (f === '1') return true; if (f === '0') return false; } catch (_) { } return Date.now() < XMAS_END; })();
+const XM = { gifts: 0, tree: false, elves: 0, built: false, items: [], decor: [], sleighs: [], bulbs: [], board: null, big: null, snow: null };
+try { const s = JSON.parse(localStorage.getItem('modly-xmas') || 'null'); if (s) Object.assign(XM, { gifts: s.gifts || 0, tree: !!s.tree, elves: s.elves || 0 }); } catch (_) { }
+function saveXM() { try { localStorage.setItem('modly-xmas', JSON.stringify({ gifts: XM.gifts, tree: XM.tree, elves: XM.elves })); } catch (_) { } }
+const xL = (lt, en) => EN ? en : lt;
+const XM_BULB = [0xff3a3a, 0xffd23a, 0x3ad86a, 0x3a9aff, 0xff7ad8];
+// ---------- models ----------
+function xmGlow(g, col, s, y) { const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: col, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending })); gl.scale.setScalar(s); gl.position.y = y || 0; g.add(gl); return gl; }
+function xmTree(s = 1, lights = true) {
+  const g = new THREE.Group(), gr = mat(0x1f7a3a, { roughness: 0.8 }), dk = mat(0x17602c, { roughness: 0.8 });
+  g.add(S(G.cyl, mat(0x6a4422), 0.14, 0.5, 0.14, 0, 0.25, 0));
+  g.add(S(G.cone, gr, 0.95, 1.1, 0.95, 0, 0.95, 0)); g.add(S(G.cone, dk, 0.75, 0.95, 0.75, 0, 1.55, 0)); g.add(S(G.cone, gr, 0.52, 0.8, 0.52, 0, 2.1, 0));
+  // snow on the branches
+  for (const [y, r] of [[0.48, 0.9], [1.12, 0.7], [1.75, 0.48]]) g.add(S(G.cyl, mat(0xffffff, { roughness: 1 }), r, 0.05, r, 0, y, 0));
+  // the star
+  const st = bmat(0xffd23a); g.add(S(G.ico, st, 0.17, 0.17, 0.06, 0, 2.6, 0)); for (let i = 0; i < 5; i++) { const p = S(G.cone, st, 0.06, 0.2, 0.04, Math.sin(i * 1.2566) * 0.16, 2.6 + Math.cos(i * 1.2566) * 0.16, 0); p.rotation.z = -i * 1.2566; g.add(p); }
+  xmGlow(g, 0xffe14d, 1.2, 2.6);
+  if (lights) for (let i = 0; i < 16; i++) { const y = 0.6 + (i / 16) * 1.8, r = 0.85 * (1 - (y - 0.4) / 2.1) + 0.05, a = i * 2.4; g.add(S(G.sph, bmat(XM_BULB[i % XM_BULB.length]), 0.06, 0.06, 0.06, Math.cos(a) * r, y, Math.sin(a) * r)); }
+  g.scale.setScalar(s); return g;
+}
+function xmGift(s = 1, col, ribbon) {
+  const g = new THREE.Group(); col = col || pick([0xe8262e, 0x3a8aff, 0x3ac85a, 0xffd23a, 0xb05aff]); ribbon = ribbon || (col === 0xffd23a ? 0xe8262e : 0xffd23a);
+  const rm = mat(ribbon, { roughness: 0.4 }); g.add(S(G.box, mat(col, { roughness: 0.5 }), 0.6, 0.5, 0.6, 0, 0.25, 0));
+  g.add(S(G.box, rm, 0.62, 0.52, 0.1, 0, 0.25, 0)); g.add(S(G.box, rm, 0.1, 0.52, 0.62, 0, 0.25, 0));
+  for (const r of [0.6, -0.6]) { const b = S(G.sph, rm, 0.13, 0.08, 0.06, r * 0.18, 0.55, 0); b.rotation.z = r; g.add(b); }
+  g.scale.setScalar(s); return g;
+}
+function xmSnowman(s = 1) {
+  const g = new THREE.Group(), w = mat(0xffffff, { roughness: 0.9 }), coal = bmat(0x1a1a1a);
+  g.add(S(G.sph, w, 0.55, 0.5, 0.55, 0, 0.5, 0)); g.add(S(G.sph, w, 0.4, 0.38, 0.4, 0, 1.25, 0)); g.add(S(G.sph, w, 0.3, 0.3, 0.3, 0, 1.82, 0));
+  for (const x of [-0.1, 0.1]) g.add(S(G.sph, coal, 0.04, 0.04, 0.03, x, 1.9, 0.27));
+  const n = S(G.cone, mat(0xff8a1a), 0.05, 0.25, 0.05, 0, 1.82, 0.38); n.rotation.x = Math.PI / 2; g.add(n);
+  for (let i = 0; i < 3; i++) g.add(S(G.sph, coal, 0.04, 0.04, 0.03, 0, 1.12 + i * 0.13, 0.39));
+  g.add(S(G.cyl, mat(0xe8262e), 0.31, 0.09, 0.31, 0, 1.58, 0)); { const t = S(G.box, mat(0xe8262e), 0.1, 0.35, 0.05, 0.16, 1.4, 0.26); t.rotation.z = 0.2; g.add(t); }
+  g.add(S(G.cyl, mat(0x1a1a1a), 0.32, 0.03, 0.32, 0, 2.08, 0)); g.add(S(G.cyl, mat(0x1a1a1a), 0.2, 0.28, 0.2, 0, 2.23, 0));
+  for (const x of [-1, 1]) { const a = S(G.cyl, mat(0x6a4422), 0.03, 0.6, 0.03, x * 0.55, 1.35, 0); a.rotation.z = x * 1.0; g.add(a); }
+  g.scale.setScalar(s); return g;
+}
+function xmElf(s = 1, glow) {
+  const g = new THREE.Group(), gr = mat(0x2a9a3a), sk = mat(0xffd9b8);
+  g.add(S(G.cone, gr, 0.32, 0.8, 0.32, 0, 0.6, 0)); g.add(S(G.sph, sk, 0.22, 0.22, 0.22, 0, 1.12, 0));
+  for (const x of [-0.07, 0.07]) g.add(S(G.sph, bmat(0x1a1a1a), 0.03, 0.04, 0.02, x, 1.15, 0.2));
+  for (const x of [-1, 1]) { const e = S(G.cone, sk, 0.04, 0.14, 0.04, x * 0.22, 1.16, 0); e.rotation.z = -x * 1.3; g.add(e); }
+  const h = S(G.cone, mat(0xe8262e), 0.21, 0.5, 0.21, 0, 1.45, -0.05); h.rotation.x = -0.4; g.add(h); g.add(S(G.sph, mat(0xffffff), 0.06, 0.06, 0.06, 0, 1.66, -0.2));
+  g.add(S(G.cyl, mat(0xffffff), 0.23, 0.05, 0.23, 0, 1.27, 0)); g.add(S(G.cyl, mat(0x1a1a1a), 0.33, 0.06, 0.33, 0, 0.48, 0)); g.add(S(G.box, bmat(0xffd23a), 0.08, 0.07, 0.03, 0, 0.48, 0.33));
+  if (glow) xmGlow(g, 0x9aff9a, 2.6, 0.9);
+  g.scale.setScalar(s); return g;
+}
+function xmPickupGift() { const g = xmGift(0.9); g.position.y = -0.2; const o = new THREE.Group(); o.add(g); xmGlow(o, 0xffe14d, 2.2, 0.1); return o; }
+// a Santa hat (for people and the Santa costume)
+function xmHat(y, r) { const g = new THREE.Group(), red = mat(0xe8262e, { roughness: 0.7 }), wh = mat(0xffffff, { roughness: 1 });
+  g.add(S(G.cyl, wh, r * 1.08, r * 0.28, r * 1.08, 0, 0, 0)); const c = S(G.cone, red, r * 0.9, r * 1.6, r * 0.9, 0, r * 0.9, -r * 0.1); c.rotation.x = -0.3; g.add(c); g.add(S(G.sph, wh, r * 0.26, r * 0.26, r * 0.26, 0, r * 1.62, -r * 0.42));
+  g.position.y = y; return g; }
+// Santa's sleigh with two reindeer (for the sky and for the secret car)
+function xmReindeer(nose) { const g = new THREE.Group(), b = mat(0x8a5a2b, { roughness: 0.8 }), dk = mat(0x5a3a1a);
+  g.add(S(G.box, b, 0.5, 0.5, 1.1, 0, 1.0, 0)); for (const [x, z] of [[-0.18, -0.4], [0.18, -0.4], [-0.18, 0.4], [0.18, 0.4]]) g.add(S(G.cyl, dk, 0.06, 0.75, 0.06, x, 0.4, z));
+  const n = S(G.box, b, 0.24, 0.5, 0.24, 0, 1.4, 0.55); n.rotation.x = -0.4; g.add(n); g.add(S(G.box, b, 0.28, 0.28, 0.45, 0, 1.68, 0.72));
+  g.add(S(G.sph, nose ? bmat(0xff2a2a) : mat(0x2a1a1a), 0.08, 0.08, 0.08, 0, 1.68, 0.96)); if (nose) xmGlow(g, 0xff3a3a, 0.8, 1.68).position.z = 0.96;
+  for (const x of [-0.08, 0.08]) g.add(S(G.sph, bmat(0x111111), 0.035, 0.035, 0.02, x * 1.4, 1.76, 0.9));
+  for (const x of [-1, 1]) { const a = S(G.cyl, dk, 0.025, 0.4, 0.025, x * 0.12, 1.98, 0.6); a.rotation.z = x * 0.5; g.add(a); const a2 = S(G.cyl, dk, 0.02, 0.18, 0.02, x * 0.2, 2.1, 0.66); a2.rotation.x = 0.8; g.add(a2); }
+  return g; }
+function xmSleigh(withSanta, w) {
+  const g = new THREE.Group(), red = mat(0xc8202a, { roughness: 0.5 }), gold = mat(0xd8b84a, { metalness: 0.7, roughness: 0.3 });
+  g.add(S(G.box, red, 1.5, 0.55, 2.4, 0, 0.75, -0.4)); g.add(S(G.box, red, 1.5, 0.9, 0.25, 0, 1.0, -1.55)); g.add(S(G.box, red, 1.5, 0.35, 0.5, 0, 0.75, 0.95));
+  g.add(S(G.box, gold, 1.56, 0.08, 2.9, 0, 1.06, -0.4));
+  for (const x of [-0.7, 0.7]) { g.add(S(G.box, gold, 0.08, 0.08, 3.4, x, 0.12, -0.3)); const c = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.04, 6, 12, Math.PI), gold); c.position.set(x, 0.42, 1.4); c.rotation.y = Math.PI / 2; g.add(c); g.add(S(G.cyl, gold, 0.04, 0.35, 0.04, x, 0.3, -0.6)); }
+  g.add(S(G.sph, mat(0x8a6a3a, { roughness: 1 }), 0.55, 0.5, 0.5, 0, 1.4, -1.1));   // the sack of presents
+  for (let i = 0; i < 3; i++) { const p = xmGift(0.55); p.position.set(-0.4 + i * 0.4, 1.0, -0.6 - (i % 2) * 0.2); p.rotation.y = i; g.add(p); }
+  if (withSanta) { const s = new THREE.Group(); s.add(S(G.cyl, red, 0.36, 0.7, 0.36, 0, 1.4, 0.15)); s.add(S(G.sph, mat(0xffd9b8), 0.24, 0.24, 0.24, 0, 2.0, 0.15)); s.add(S(G.sph, mat(0xffffff), 0.22, 0.22, 0.12, 0, 1.88, 0.32)); const h = xmHat(2.18, 0.24); h.position.z = 0.15; s.add(h); s.add(S(G.cyl, mat(0x1a1a1a), 0.37, 0.1, 0.37, 0, 1.22, 0.15)); g.add(s); }
+  for (const [x, z, n] of [[-0.45, 2.4, false], [0.45, 2.4, false], [0, 4.0, true]]) { const r = xmReindeer(n); r.position.set(x, 0, z); r.scale.setScalar(0.95); g.add(r); }
+  for (const x of [-0.45, 0.45]) { const l = S(G.cyl, mat(0x5a3a1a), 0.02, 1.6, 0.02, x * 0.6, 0.95, 1.7); l.rotation.x = Math.PI / 2; g.add(l); }
+  if (w) for (const [x, z] of [[-0.7, -1.3], [0.7, -1.3], [-0.7, 0.9], [0.7, 0.9]]) wheel(g, x, z, 0.16, 0.1, w, 0xd8b84a);
+  return g;
+}
+// ---------- the costume ----------
+SKINS.push({ id: 'santa', name: xL('Kalėdų Senelis', 'Santa Claus'), desc: xL('Raudona kepurė su bumbulu, balta barzda ir juodas diržas. Kalėdų paslaptis!', 'A red hat with a pompom, a white beard and a black belt. A Christmas secret!'), price: -1, body: '#d8202a', hat: '#d8202a', secret: true,
+  hint: XMAS ? xL('Sako, kad planetoje paslėpta 10 šviečiančių dovanų…', 'They say 10 glowing presents are hidden on the planet…') : xL('Kalėdų paslaptis (2026)', 'A Christmas secret (2026)') });
+{ const _bs = buildSkin; buildSkin = (id, g) => { _bs(id, g); if (id === 'santa') { g.add(xmHat(2.0, 0.3)); g.add(S(G.sph, mat(0xffffff, { roughness: 1 }), 0.25, 0.24, 0.13, 0, 1.6, 0.2)); g.add(S(G.box, mat(0xffffff), 0.26, 0.06, 0.06, 0, 1.69, 0.29));
+  g.add(S(G.cyl, mat(0x1a1a1a), 0.38, 0.1, 0.38, 0, 1.0, 0)); g.add(S(G.box, mat(0xd8b84a, { metalness: 0.7 }), 0.14, 0.12, 0.04, 0, 1.0, 0.38)); } }; }
+// ---------- the two secret cars ----------
+CARS.push({ id: 'sleigh', secret: true, name: xL('Kalėdų Senelio rogės', 'Santa’s Sleigh'), desc: xL('Raudonos rogės su elniais ir maišu dovanų. Rastos prie milžiniškos eglės Ledo Saloje.', 'A red sleigh with reindeer and a sack of presents. Found by the giant tree on the Ice Island.'), top: 36, accel: 18, turn: 2.2, len: 6, wid: 2, cam: 13, seat: [0, 1.2, -0.3], trick: 'horn', trickName: xL('skambinti varpeliais', 'ring the bells'),
+  make(w) { return xmSleigh(false, w); } });
+CARS.push({ id: 'snowcar', secret: true, name: xL('Sniego senio mašina', 'Snowman Car'), desc: xL('Balta, apvali ir su morkos nosimi. Dovana nuo 6 pasiklydusių nykštukų.', 'White, round and with a carrot nose. A gift from the 6 lost elves.'), top: 32, accel: 18, turn: 2.3, len: 4.2, wid: 2, cam: 10, seat: [-0.35, 0.55, 0], trick: 'horn', trickName: xL('pyptelėti', 'honk'),
+  make(w) { const g = new THREE.Group(), wm = mat(0xffffff, { roughness: 0.8 });
+    g.add(S(G.box, wm, 1.9, 0.6, 4.0, 0, 0.75, 0)); g.add(S(G.sph, wm, 0.95, 0.6, 1.9, 0, 1.0, 0)); g.add(S(G.sph, wm, 0.55, 0.55, 0.55, 0, 1.75, 1.0));
+    for (const x of [-0.18, 0.18]) g.add(S(G.sph, bmat(0x1a1a1a), 0.07, 0.07, 0.05, x, 1.9, 1.5)); { const n = S(G.cone, mat(0xff8a1a), 0.09, 0.45, 0.09, 0, 1.76, 1.75); n.rotation.x = Math.PI / 2; g.add(n); }
+    g.add(S(G.cyl, mat(0x1a1a1a), 0.5, 0.04, 0.5, 0, 2.27, 1.0)); g.add(S(G.cyl, mat(0x1a1a1a), 0.32, 0.4, 0.32, 0, 2.48, 1.0)); g.add(S(G.cyl, mat(0xe8262e), 0.57, 0.14, 0.57, 0, 1.38, 1.0));
+    for (const [x, z] of [[-0.95, -1.3], [0.95, -1.3], [-0.95, 1.3], [0.95, 1.3]]) wheel(g, x, z, 0.4, 0.28, w, 0x3a8aff); return g; } });
+{ const _c = carSvg; carSvg = id => id === 'sleigh' ? `<svg viewBox="0 0 100 60" aria-hidden="true"><rect x="0" y="55" width="100" height="5" fill="#4d525e"/><path d="M8 44 Q8 22 22 22 L52 22 L52 34 L70 34 L70 44 Z" fill="#c8202a"/><path d="M4 50 L74 50 Q82 50 82 42" stroke="#d8b84a" stroke-width="3" fill="none"/><circle cx="30" cy="16" r="8" fill="#8a6a3a"/><rect x="80" y="26" width="14" height="10" fill="#8a5a2b"/><circle cx="96" cy="26" r="2.5" fill="#ff2a2a"/></svg>`
+  : id === 'snowcar' ? `<svg viewBox="0 0 100 60" aria-hidden="true"><rect x="0" y="55" width="100" height="5" fill="#4d525e"/><path d="M10 46 L10 32 Q14 20 50 20 Q86 20 90 32 L90 46 Z" fill="#ffffff"/><circle cx="66" cy="14" r="10" fill="#ffffff" stroke="#ddd"/><path d="M74 14 l12 2 l-12 2z" fill="#ff8a1a"/><rect x="58" y="0" width="16" height="6" fill="#1a1a1a"/><circle cx="28" cy="48" r="7" fill="#3a8aff"/><circle cx="72" cy="48" r="7" fill="#3a8aff"/></svg>`
+  : _c(id); }
+function xmGiveCar(id, name) { if (!garage.includes(id)) { garage.push(id); saveGarage(); } [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.2, { type: 'triangle', vol: 0.06, when: i * 0.08 }));
+  bigBanner(xL('SLAPTA MAŠINA! 🎄', 'SECRET CAR! 🎄'), xL(`${name} – tavo garaže! Spausk F ir išsirink`, `${name} – in your garage! Press F and choose it`)); }
 // ---------- placing everything on the planet ----------
-function hwFree(d, mg = 1.5) { if (!isLand(d, 0.3)) return false; const p = d.clone().multiplyScalar(R); for (const s of solids) { const q = s.p.clone().normalize().multiplyScalar(R); if (p.distanceTo(q) < (s.r || 2) + mg) return false; } return true; }
-function hwSpot(bi, tries = 300) { for (let k = 0; k < tries; k++) { const d = bi === 0 ? dirNear(cityDir(0, 0), 46, 9) : dirIn(bi, 0.75); if (d && hwFree(d)) return d; } return null; }
-function buildHalloween() {
-  if (HW.built) return; HW.built = true;
-  // decoration: lots of jack-o'-lanterns, more in the city
-  for (let i = 0; i < 70; i++) { const d = hwSpot(i < 30 ? 0 : 1 + (i % 6), 60); if (!d) continue; const p = hwPumpkin(rr(0.7, 1.4), i % 9 === 0 ? 0x9a5aff : 0xff8a1a); place(p, d, rr(0, 6.28), 0, scene); linearize(p); HW.decor.push(p); }
-  // bats around the city
-  for (let i = 0; i < 18; i++) { const b = hwBat(); linearize(b); scene.add(b); HW.bats.push({ b, a: rr(0, 6.28), r: rr(14, 40), h: rr(10, 26), sp: rr(0.15, 0.35) * (i % 2 ? 1 : -1), ph: rr(0, 6) }); }
-  // a few decorative ghosts in the city
-  for (let i = 0; i < 5; i++) { const d = hwSpot(0, 80); if (!d) continue; const gh = hwGhost(0.9); place(gh, d, rr(0, 6.28), 1.2, scene); linearize(gh); HW.decor.push(gh); gh.userData.bob = rr(0, 6); }
+function xmFree(d, mg = 1.5) { if (!isLand(d, 0.3)) return false; const p = d.clone().multiplyScalar(R); for (const s of solids) { const q = s.p.clone().normalize().multiplyScalar(R); if (p.distanceTo(q) < (s.r || 2) + mg) return false; } return true; }
+function xmSpot(bi, tries = 300) { for (let k = 0; k < tries; k++) { const d = bi === 0 ? dirNear(cityDir(0, 0), 46, 9) : dirIn(bi, 0.75); if (d && xmFree(d)) return d; } return null; }
+function xmOrbit(c, r, a) { const t1 = new V3().crossVectors(c, Math.abs(c.y) < 0.9 ? UP : new V3(1, 0, 0)).normalize(), t2 = new V3().crossVectors(c, t1), s = r / R; return c.clone().multiplyScalar(Math.cos(s)).addScaledVector(t1.multiplyScalar(Math.cos(a) * Math.sin(s)).addScaledVector(t2, Math.sin(a) * Math.sin(s)), 1).normalize(); }
+// every person wears a Santa hat
+function xmHatOn(g) { const body = g && g.userData && g.userData.body; if (!body || g.userData.xmHat) return g; g.userData.xmHat = true; const h = xmHat(1.98, 0.3); linearize(h); body.add(h); const hair = body.children[4]; if (hair) hair.scale.y *= 0.6; return g; }
+if (XMAS) { const _m = makePerson; makePerson = (...a) => xmHatOn(_m(...a)); }
+function buildXmas() {
+  if (XM.built) return; XM.built = true;
+  // Christmas trees (more in the city), with presents under some of them, and snowmen
+  for (let i = 0; i < 60; i++) { const d = xmSpot(i < 26 ? 0 : 1 + (i % 6), 60); if (!d) continue; const g = new THREE.Group(); g.add(xmTree(rr(0.9, 1.6)));
+    if (i % 3 === 0) for (let k = 0; k < 3; k++) { const p = xmGift(rr(0.6, 0.9)); p.position.set(rr(-1, 1), 0, rr(0.6, 1.2)); p.rotation.y = rr(0, 6); g.add(p); }
+    place(g, d, rr(0, 6.28), 0, scene); linearize(g); XM.decor.push(g); }
+  for (let i = 0; i < 14; i++) { const d = xmSpot(i < 6 ? 0 : 1 + (i % 6), 60); if (!d) continue; const s = xmSnowman(rr(0.9, 1.3)); place(s, d, rr(0, 6.28), 0, scene); linearize(s); XM.decor.push(s); }
+  // coloured lights along the top of the house walls (they blink)
+  XM.bulbMats = XM_BULB.map(c => new THREE.MeshBasicMaterial({ color: c }));
+  const boxes = solids.filter(s => s.type === 'box' && s.hx > 1.2 && s.hz > 1.2 && s.top - s.p.length() > 2.5);
+  for (let i = 0; i < boxes.length && i < 90; i += Math.max(1, Math.floor(boxes.length / 90))) { const s = boxes[i], side = i % 4, nrm = side < 2 ? s.az : s.ax, along = side < 2 ? s.ax : s.az, hl = side < 2 ? s.hz : s.hx, ha = side < 2 ? s.hx : s.hz, sg = side % 2 ? 1 : -1;
+    const h = s.top - s.p.length() - 0.35, n = Math.max(4, Math.min(14, Math.round(ha * 2.4)));
+    for (let j = 0; j < n; j++) { const t = -1 + 2 * j / (n - 1), b = mesh(G.sph, XM.bulbMats[(i + j) % XM.bulbMats.length]); b.scale.setScalar(0.09);
+      b.position.copy(s.p).addScaledVector(nrm, (hl + 0.08) * sg).addScaledVector(along, t * ha * 0.92).addScaledVector(s.up, h - Math.abs(Math.sin(j * 1.3)) * 0.18); scene.add(b); } }
+  // Santa's sleighs flying over every land
+  for (let i = 0; i < 9; i++) { const w = xmSleigh(true); linearize(w); scene.add(w); const c = i === 0 ? cityDir(0, 0) : (dirIn((i % 7), 0.7) || randDir()); XM.sleighs.push({ w, c, r: rr(18, 34), a: rr(0, 6.28), h: rr(16, 30), sp: rr(0.25, 0.45) * (i % 2 ? 1 : -1), ph: rr(0, 6) }); }
   // the secret board next to the start
   { const d = cityDir(-3.5, 11.5), g = new THREE.Group(); g.add(S(G.cyl6, mat(0x5a3a1a), 0.08, 2.2, 0.08, -1, 1.1, 0)); g.add(S(G.cyl6, mat(0x5a3a1a), 0.08, 2.2, 0.08, 1, 1.1, 0));
-    g.add(mesh(new THREE.PlaneGeometry(2.6, 1.3), new THREE.MeshBasicMaterial({ map: labelTex(hL('🎃 HELOVINO PASLAPTYS', '🎃 HALLOWEEN SECRETS'), '#2a1a3a', '#ff9a2a', 768, 200), side: THREE.DoubleSide }), 0, 1.7, 0.05));
-    const p1 = hwPumpkin(0.8); p1.position.set(-1.5, 0, 0.4); g.add(p1); const p2 = hwPumpkin(0.6, 0x9a5aff); p2.position.set(1.5, 0, 0.4); g.add(p2);
-    place(g, d, 0, 0, scene); orient(g, d, tangentToward(d, cityDir(0, 9))); linearize(g); HW.board = { g, d }; }
-  // secrets
-  for (let i = HW.candy; i < 10; i++) { const d = hwSpot(i < 2 ? 0 : 1 + (i % 6)); if (!d) continue; const c = hwCandy(); place(c, d, 0, 1.1, scene); linearize(c); HW.items.push({ kind: 'candy', g: c, d }); }
-  if (!HW.pumpkin) { const d = hwSpot(3, 800) || dirIn(3, 0.6); if (d) { const p = hwPumpkin(4.5, 0x8a3aff); place(p, d, 0, 0, scene); linearize(p); HW.big = { g: p, d }; } }
-  for (let i = HW.ghosts; i < 6; i++) { const d = hwSpot(1 + i); if (!d) continue; const gh = hwGhost(1.1, true); place(gh, d, rr(0, 6.28), 0.8, scene); linearize(gh); gh.userData.bob = rr(0, 6); HW.items.push({ kind: 'ghost', g: gh, d }); }
+    g.add(mesh(new THREE.PlaneGeometry(2.6, 1.3), new THREE.MeshBasicMaterial({ map: labelTex(xL('🎄 KALĖDŲ PASLAPTYS', '🎄 CHRISTMAS SECRETS'), '#0e3a1e', '#ffe14d', 768, 200), side: THREE.DoubleSide }), 0, 1.7, 0.05));
+    const t1 = xmTree(0.55); t1.position.set(-1.6, 0, 0.4); g.add(t1); const p2 = xmGift(0.8, 0xe8262e); p2.position.set(1.6, 0, 0.4); g.add(p2);
+    place(g, d, 0, 0, scene); orient(g, d, tangentToward(d, cityDir(0, 9))); linearize(g); XM.board = { g, d }; }
+  // the secrets
+  for (let i = XM.gifts; i < 10; i++) { const d = xmSpot(i < 2 ? 0 : 1 + (i % 6)); if (!d) continue; const c = xmPickupGift(); place(c, d, 0, 1.1, scene); linearize(c); XM.items.push({ kind: 'gift', g: c, d }); }
+  if (!XM.tree) { const d = xmSpot(2, 800) || dirIn(2, 0.6); if (d) { const g = new THREE.Group(); g.add(xmTree(6)); for (let k = 0; k < 8; k++) { const p = xmGift(rr(1.4, 2.2)); const a = k * 0.8; p.position.set(Math.cos(a) * 5, 0, Math.sin(a) * 5); p.rotation.y = a; g.add(p); } place(g, d, 0, 0, scene); linearize(g); XM.big = { g, d }; } }
+  for (let i = XM.elves; i < 6; i++) { const d = xmSpot(1 + i); if (!d) continue; const e = xmElf(1.1, true); place(e, d, rr(0, 6.28), 0.3, scene); linearize(e); e.userData.bob = rr(0, 6); XM.items.push({ kind: 'elf', g: e, d }); }
+  // people already walking around get their hats too
+  critters.forEach(c => { if (c.type === 'person') xmHatOn(c.mesh); });
+  // the moon of a winter evening
+  { const m = new THREE.Mesh(new THREE.SphereGeometry(14, 32, 16), new THREE.MeshBasicMaterial({ color: 0xf4f8ff, fog: false })); XM.moon = m; scene.add(m);
+    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: 0xd8e8ff, transparent: true, opacity: 0.5, depthWrite: false, fog: false, blending: THREE.AdditiveBlending })); gl.scale.setScalar(90); m.add(gl);
+    for (const [x, y, r] of [[-4, 3, 2.5], [5, -2, 3], [1, 6, 1.6], [-2, -6, 2]]) m.add(S(G.sph, new THREE.MeshBasicMaterial({ color: 0xdce4f0, fog: false }), r, r, 0.6, x, y, 13.2)); }
 }
-// ---------- every frame on the planet ----------
-fx.push(dt => {
+// ---------- falling snow (around you, on the planet and in every open-air world) ----------
+const XM_SN = 700;
+function xmSnowMake() { const geo = new THREE.BufferGeometry(), pos = new Float32Array(XM_SN * 3); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const p = new THREE.Points(geo, new THREE.PointsMaterial({ map: dotTex, color: 0xffffff, size: 0.32, transparent: true, opacity: 0.9, depthWrite: false, sizeAttenuation: true })); p.frustumCulled = false;
+  const off = []; for (let i = 0; i < XM_SN; i++) off.push(new V3(rr(-24, 24), rr(-6, 22), rr(-24, 24)), rr(1.2, 2.6)); return { p, off, scn: null }; }
+function xmSnowStep(dt) {
+  const scn = mode === 'planet' ? scene : (player.mesh && player.mesh.parent && player.mesh.parent !== scene && ['star', 'time', 'thunder', 'sun', 'pk', 'tea', 'wind', 'stone', 'candy', 'future'].includes(mode) ? player.mesh.parent : null);
+  if (!XM.snow) XM.snow = xmSnowMake(); const sn = XM.snow;
+  if (!scn) { if (sn.p.parent) sn.p.parent.remove(sn.p); return; }
+  if (sn.p.parent !== scn) scn.add(sn.p);
+  const up = mode === 'planet' ? player.up.clone().normalize() : UP, t1 = new V3().crossVectors(up, Math.abs(up.y) < 0.9 ? UP : new V3(1, 0, 0)).normalize(), t2 = new V3().crossVectors(up, t1);
+  const a = sn.p.geometry.attributes.position.array, o = sn.off, c = player.pos;
+  for (let i = 0; i < XM_SN; i++) { const v = o[i * 2], sp = o[i * 2 + 1]; v.y -= sp * dt; v.x += Math.sin(T * 0.8 + i) * 0.3 * dt; if (v.y < -6) { v.y = 22; v.x = rr(-24, 24); v.z = rr(-24, 24); }
+    const x = c.x + t1.x * v.x + up.x * v.y + t2.x * v.z, y = c.y + t1.y * v.x + up.y * v.y + t2.y * v.z, z = c.z + t1.z * v.x + up.z * v.y + t2.z * v.z; a[i * 3] = x; a[i * 3 + 1] = y; a[i * 3 + 2] = z; }
+  sn.p.geometry.attributes.position.needsUpdate = true;
+}
+// ---------- every frame ----------
+if (XMAS) fx.push(dt => {
   if (!started || mode === 'attract') return true;
-  if (!HW.built) { try { buildHalloween(); } catch (e) { console.error(e); HW.built = true; } }
-  HW.bats.forEach(o => { o.a += o.sp * dt; const d = cityDir(Math.cos(o.a) * o.r, Math.sin(o.a) * o.r), t = tangentToward(d, cityDir(Math.cos(o.a + 0.1 * Math.sign(o.sp)) * o.r, Math.sin(o.a + 0.1 * Math.sign(o.sp)) * o.r));
-    o.b.position.copy(d).multiplyScalar(R + o.h + Math.sin(T * 2 + o.ph) * 1.5); orient(o.b, d, t); const f = Math.sin(T * 14 + o.ph) * 0.7; o.b.userData.wl.rotation.z = f; o.b.userData.wr.rotation.z = -f; });
-  HW.decor.forEach(g => { if (g.userData.bob != null) g.children.forEach(c => { }); });
+  if (!XM.built) { try { buildXmas(); } catch (e) { console.error(e); XM.built = true; } }
+  try { xmSnowStep(dt); } catch (_) { }
+  XM.sleighs.forEach(o => { o.a += o.sp * dt * 30 / o.r; const d = xmOrbit(o.c, o.r, o.a), n = xmOrbit(o.c, o.r, o.a + 0.05 * Math.sign(o.sp)); o.w.position.copy(d).multiplyScalar(R + o.h + Math.sin(T * 1.5 + o.ph) * 1.2); orient(o.w, d, tangentToward(d, n)); o.w.rotateZ(Math.sin(T + o.ph) * 0.12); });
+  if (XM.bulbMats) { const k = Math.floor(T * 2); XM.bulbMats.forEach((m, i) => m.color.setHex((i + k) % 3 === 0 ? 0x2a2a2a : XM_BULB[i])); }
   if (mode !== 'planet') return true;
-  for (let i = HW.items.length - 1; i >= 0; i--) { const it = HW.items[i]; it.g.rotateY(dt * (it.kind === 'candy' ? 2 : 0.6));
-    if (player.pos.distanceTo(it.g.position) < (it.kind === 'ghost' ? 2.6 : 2)) { scene.remove(it.g); HW.items.splice(i, 1);
-      if (it.kind === 'candy') { HW.candy++; saveHW(); tone(1175 + HW.candy * 40, 0.12, { type: 'triangle', vol: 0.06 }); toast(hL(`Saldainis! 🍬 ${HW.candy}/10`, `Candy! 🍬 ${HW.candy}/10`), HW.candy >= 10 ? '' : hL('Jie paslėpti visoje planetoje', 'They are hidden all over the planet'), '#ff9a2a');
-        if (HW.candy >= 10) { unlockSkin('pumpkin'); [523, 659, 784, 1047].forEach((f, k) => tone(f, 0.2, { type: 'triangle', vol: 0.06, when: k * 0.08 })); bigBanner(hL('SLAPTAS KOSTIUMAS! 🎃', 'SECRET COSTUME! 🎃'), hL('Moliūgagalvis – kostiumų kioske (X)', 'Pumpkin Head – in the costume shop (X)')); } }
-      if (it.kind === 'ghost') { HW.ghosts++; saveHW(); noiseHit(0.4, { f: 600, fto: 1800, vol: 0.12 }); toast(hL(`Buuu! Pagavai vaiduoklį 👻 ${HW.ghosts}/6`, `Boooo! You caught a ghost 👻 ${HW.ghosts}/6`), '', '#bfe8ff'); if (HW.ghosts >= 6) hwGiveCar('ghostcar', hL('Vaiduoklių mašina', 'Ghost Car')); } } }
-  if (!card && HW.big && player.pos.distanceTo(HW.big.g.position) < 7) setPrompt(hL('<kbd>E</kbd> pabelsti į milžinišką violetinį moliūgą', '<kbd>E</kbd> knock on the giant purple pumpkin'));
-  else if (!card && HW.board && player.pos.distanceTo(HW.board.g.position) < 3.5) setPrompt(hL('<kbd>E</kbd> skaityti: Helovino paslaptys', '<kbd>E</kbd> read: Halloween secrets'));
+  for (let i = XM.items.length - 1; i >= 0; i--) { const it = XM.items[i]; if (it.kind === 'gift') it.g.rotateY(dt * 2); else { it.g.rotateY(dt * 0.6); }
+    if (player.pos.distanceTo(it.g.position) < (it.kind === 'elf' ? 2.6 : 2)) { scene.remove(it.g); XM.items.splice(i, 1);
+      if (it.kind === 'gift') { XM.gifts++; saveXM(); tone(1175 + XM.gifts * 40, 0.12, { type: 'triangle', vol: 0.06 }); toast(xL(`Dovana! 🎁 ${XM.gifts}/10`, `A present! 🎁 ${XM.gifts}/10`), XM.gifts >= 10 ? '' : xL('Jos paslėptos visoje planetoje', 'They are hidden all over the planet'), '#ffe14d');
+        if (XM.gifts >= 10) { unlockSkin('santa'); [523, 659, 784, 1047].forEach((f, k) => tone(f, 0.2, { type: 'triangle', vol: 0.06, when: k * 0.08 })); bigBanner(xL('SLAPTAS KOSTIUMAS! 🎅', 'SECRET COSTUME! 🎅'), xL('Kalėdų Senelis – kostiumų kioske (X)', 'Santa Claus – in the costume shop (X)')); } }
+      if (it.kind === 'elf') { XM.elves++; saveXM(); [1319, 1568].forEach((f, k) => tone(f, 0.1, { type: 'triangle', vol: 0.05, when: k * 0.08 })); toast(xL(`Pagavai nykštuką! 🧝 ${XM.elves}/6`, `You caught an elf! 🧝 ${XM.elves}/6`), '', '#9aff9a'); if (XM.elves >= 6) xmGiveCar('snowcar', xL('Sniego senio mašina', 'Snowman Car')); } } }
+  if (!card && XM.big && player.pos.distanceTo(XM.big.g.position) < 9) setPrompt(xL('<kbd>E</kbd> uždegti milžiniškos eglės žvaigždę', '<kbd>E</kbd> light the giant tree’s star'));
+  else if (!card && XM.board && player.pos.distanceTo(XM.board.g.position) < 3.5) setPrompt(xL('<kbd>E</kbd> skaityti: Kalėdų paslaptys', '<kbd>E</kbd> read: Christmas secrets'));
   return true;
 });
-addEventListener('keydown', e => {
+if (XMAS) addEventListener('keydown', e => {
   if (e.code !== 'KeyE' || mode !== 'planet' || !started || card || cinema || transitioning) return;
-  if (HW.big && player.pos.distanceTo(HW.big.g.position) < 7) { e.stopImmediatePropagation(); HW.pumpkin = true; saveHW(); const g = HW.big.g; HW.big = null; shake = Math.max(shake, 0.8); noiseHit(0.8, { f: 300, fto: 60, vol: 0.25 });
-    let t = 0; fx.push(dt => { t += dt; g.scale.setScalar(4.5 * (1 + t * 0.6)); g.traverse(o => { if (o.material && o.material.opacity !== undefined) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = Math.max(0, 1 - t); } }); if (t > 1) { scene.remove(g); return false; } return true; });
-    setTimeout(() => hwGiveCar('pumpkincar', hL('Moliūgų karieta', 'Pumpkin Carriage')), 700); return; }
-  if (HW.board && player.pos.distanceTo(HW.board.g.position) < 3.5) { e.stopImmediatePropagation(); const ok = b => b ? '✅' : '⬜';
-    startTalk(hL('🎃 Helovino paslaptys', '🎃 Halloween secrets'), [
-      hL(`${ok(HW.candy >= 10)} SLAPTAS KOSTIUMAS „Moliūgagalvis“: visoje planetoje paslėpta 10 šviečiančių saldainių. Prisiliesk prie jų! (${HW.candy}/10)`, `${ok(HW.candy >= 10)} SECRET COSTUME “Pumpkin Head”: 10 glowing candies are hidden all over the planet. Touch them! (${HW.candy}/10)`),
-      hL(`${ok(HW.pumpkin)} SLAPTA MAŠINA „Moliūgų karieta“: Grybų Karalystėje auga MILŽINIŠKAS VIOLETINIS moliūgas. Pabelsk į jį (E)!`, `${ok(HW.pumpkin)} SECRET CAR “Pumpkin Carriage”: a GIANT PURPLE pumpkin grows in the Mushroom Kingdom. Knock on it (E)!`),
-      hL(`${ok(HW.ghosts >= 6)} SLAPTA MAŠINA „Vaiduoklių mašina“: 6 vaiduokliai pasiklydo – po vieną kiekvienoje žemėje už miesto. Pagauk visus prisiliesdamas! (${HW.ghosts}/6)`, `${ok(HW.ghosts >= 6)} SECRET CAR “Ghost Car”: 6 ghosts got lost – one in every land outside the city. Catch them all by touching! (${HW.ghosts}/6)`)], '#ff9a2a'); }
+  if (XM.big && player.pos.distanceTo(XM.big.g.position) < 9) { e.stopImmediatePropagation(); XM.tree = true; saveXM(); const g = XM.big.g; XM.big = null; redFlash('rgba(255,230,120,.5)', 600); [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.3, { type: 'sine', vol: 0.06, when: i * 0.12 }));
+    const star = xmGlow(g, 0xffe14d, 6, 15.6); let t = 0; fx.push(dt => { t += dt; star.scale.setScalar(6 + Math.sin(t * 6) * 2 + t * 8); star.material.opacity = Math.max(0, 0.8 - t * 0.3); if (t > 2.6) { g.remove(star); return false; } return true; });
+    setTimeout(() => xmGiveCar('sleigh', xL('Kalėdų Senelio rogės', 'Santa’s Sleigh')), 900); return; }
+  if (XM.board && player.pos.distanceTo(XM.board.g.position) < 3.5) { e.stopImmediatePropagation(); const ok = b => b ? '✅' : '⬜';
+    startTalk(xL('🎄 Kalėdų paslaptys', '🎄 Christmas secrets'), [
+      xL(`${ok(XM.gifts >= 10)} SLAPTAS KOSTIUMAS „Kalėdų Senelis“: visoje planetoje paslėpta 10 šviečiančių dovanų. Prisiliesk prie jų! (${XM.gifts}/10)`, `${ok(XM.gifts >= 10)} SECRET COSTUME “Santa Claus”: 10 glowing presents are hidden all over the planet. Touch them! (${XM.gifts}/10)`),
+      xL(`${ok(XM.tree)} SLAPTA MAŠINA „Kalėdų Senelio rogės“: Ledo Saloje auga MILŽINIŠKA EGLĖ. Uždek jos žvaigždę (E)!`, `${ok(XM.tree)} SECRET CAR “Santa’s Sleigh”: a GIANT CHRISTMAS TREE grows on the Ice Island. Light its star (E)!`),
+      xL(`${ok(XM.elves >= 6)} SLAPTA MAŠINA „Sniego senio mašina“: 6 Kalėdų Senelio nykštukai pasiklydo – po vieną kiekvienoje žemėje už miesto. Pagauk visus prisiliesdamas! (${XM.elves}/6)`, `${ok(XM.elves >= 6)} SECRET CAR “Snowman Car”: 6 of Santa’s elves got lost – one in every land outside the city. Catch them all by touching! (${XM.elves}/6)`),
+      xL('Kalėdų atnaujinimas baigsis 2027 m. sausio 10 d. Gražių švenčių! 🎅', 'The Christmas update ends on 10 January 2027. Merry Christmas! 🎅')], '#ffe14d'); }
 }, true);
-// ---------- a little Halloween in the other worlds too ----------
-function hwDecorate(sc, cx, cz, rad, n, y = 0) { if (!sc || sc.userData.hw) return; sc.userData.hw = true; const g = new THREE.Group(); sc.add(g);
-  for (let i = 0; i < n; i++) { const a = rr(0, 6.28), r = rr(rad * 0.3, rad); const p = hwPumpkin(rr(0.7, 1.2), i % 7 === 0 ? 0x9a5aff : 0xff8a1a); p.position.set(cx + Math.cos(a) * r, y, cz + Math.sin(a) * r); p.rotation.y = rr(0, 6.28); g.add(p); }
-  for (let i = 0; i < 8; i++) { const b = hwBat(); b.userData.orbit = { a: rr(0, 6.28), r: rr(6, rad), h: y + rr(6, 14), cx, cz, sp: rr(0.3, 0.6) }; g.add(b); }
-  linearize(g); HW.flat = HW.flat || []; HW.flat.push(g); }
-fx.push(dt => { (HW.flat || []).forEach(g => g.children.forEach(b => { const o = b.userData.orbit; if (!o) return; o.a += o.sp * dt; b.position.set(o.cx + Math.cos(o.a) * o.r, o.h + Math.sin(T * 2 + o.r) * 0.8, o.cz + Math.sin(o.a) * o.r); b.rotation.y = -o.a; const f = Math.sin(T * 14 + o.r) * 0.7; b.userData.wl.rotation.z = f; b.userData.wr.rotation.z = -f; })); return true; });
-{ const w = (name, fn) => { if (typeof window[name] !== 'function') return; const _o = window[name]; window[name] = (...a) => { const r = _o(...a); try { fn(); } catch (_) { } return r; }; };
-  setTimeout(() => {
-    if (typeof enterStar === 'function') { const _e = enterStar; enterStar = (...a) => { const r = _e(...a); try { hwDecorate(stScene, 0, 8, 30, 24); } catch (_) { } return r; }; }
-    if (typeof enterTime === 'function') { const _e = enterTime; enterTime = (...a) => { const r = _e(...a); try { hwDecorate(twScene, 0, 0, 22, 16); } catch (_) { } return r; }; }
-    if (typeof enterThunder === 'function') { const _e = enterThunder; enterThunder = (...a) => { const r = _e(...a); try { hwDecorate(thScene, 0, 0, 22, 14); } catch (_) { } return r; }; }
-    if (typeof enterSun === 'function') { const _e = enterSun; enterSun = (...a) => { const r = _e(...a); try { hwDecorate(sunScene, 0, 0, 20, 12); } catch (_) { } return r; }; }
-    if (typeof enterPark === 'function') { const _e = enterPark; enterPark = (...a) => { const r = _e(...a); try { hwDecorate(pkScene, 0, 6, 30, 20, 0); } catch (_) { } return r; }; }
-    if (typeof enterTea === 'function') { const _e = enterTea; enterTea = (...a) => { const r = _e(...a); try { if (!teaScene.userData.hw) { teaScene.userData.hw = true; const g = new THREE.Group(); for (const [x, z, c] of [[-6, 4, 0xff8a1a], [6, 4, 0x9a5aff], [-6, -5, 0xff8a1a], [3.5, -5.2, 0xff8a1a]]) { const p = hwPumpkin(0.9, c); p.position.set(x, 0, z); p.lookAt(0, 0, 0); g.add(p); } const pt = hwPumpkin(0.35); pt.position.set(0.5, 0.66, -1.4); g.add(pt); linearize(g); teaScene.add(g); } } catch (_) { } return r; }; }
-    void w;
-  }, 0); }
-function hwTest(n) { if (n === 1) { HW.items.filter(i => i.kind === 'candy').forEach(i => { player.pos.copy(i.g.position); }); } }
-// ================= HALLOWEEN NIGHT 🌙 =================
-// The planet is at night (but still light enough to see everything), a big moon, spider webs on the houses,
-// witches on brooms, lots of floating ghosts – and instead of people there are friendly ZOMBIES and SKELETONS.
-const SPK = { built: false, witches: [], ghosts: [], moon: null };
-// ---------- zombies and skeletons instead of people ----------
-function spookify(g, kind) {
-  const body = g.userData && g.userData.body; if (!body || g.userData.spooky) return g; g.userData.spooky = kind;
-  const [shirt, head] = body.children; const eyes = [body.children[2], body.children[3]], hair = body.children[4];
-  if (kind === 'zombie') {
-    if (shirt) shirt.material = mat(pick([0x5a6a4a, 0x6a5a4a, 0x4a5a6a]), { roughness: 1 }); if (head) head.material = mat(0x8ac87a, { roughness: 0.8 });
-    eyes.forEach(e => { if (e) e.material = bmat(0xff3a3a); }); if (hair) hair.material = mat(0x2a3a1a, { roughness: 1 });
-    for (const x of [-0.42, 0.42]) { const a = S(G.cyl, mat(0x8ac87a, { roughness: 0.8 }), 0.07, 0.6, 0.07, x, 1.3, 0.3); a.rotation.x = Math.PI / 2; body.add(a); }
-    body.add(S(G.box, mat(0x3a2a1a, { roughness: 1 }), 0.2, 0.12, 0.05, 0.12, 0.8, 0.36)); body.add(S(G.box, bmat(0x2a1a1a), 0.14, 0.03, 0.03, 0, 1.64, 0.28));
-  } else {
-    const bone = mat(0xf4f0e0, { roughness: 0.6 }), dark = bmat(0x1a1a1a);
-    if (shirt) shirt.material = mat(0x2a2a30, { roughness: 1 }); if (head) head.material = bone; if (hair) hair.visible = false;
-    eyes.forEach(e => { if (e) { e.material = dark; e.scale.set(0.09, 0.1, 0.04); } });
-    for (let i = 0; i < 4; i++) body.add(S(G.box, bone, 0.62, 0.05, 0.06, 0, 1.3 - i * 0.14, 0.36));
-    body.add(S(G.box, bone, 0.06, 0.6, 0.06, 0, 1.1, 0.38)); body.add(S(G.box, dark, 0.16, 0.04, 0.03, 0, 1.64, 0.29));
-    for (const x of [-0.07, 0, 0.07]) body.add(S(G.box, bone, 0.03, 0.05, 0.03, x, 1.62, 0.3));
-    (g.userData.legs || []).forEach(l => l.children.forEach(c => c.material = bone));
-  }
-  return g;
+// ---------- a little Christmas in the other worlds too ----------
+function xmDecorate(sc, cx, cz, rad, n, y = 0) { if (!XMAS || !sc || sc.userData.xm) return; sc.userData.xm = true; const g = new THREE.Group(); sc.add(g);
+  for (let i = 0; i < n; i++) { const a = rr(0, 6.28), r = rr(rad * 0.3, rad), k = i % 5; const o = k === 4 ? xmSnowman(rr(0.8, 1.1)) : k === 3 ? xmGift(rr(0.8, 1.3)) : xmTree(rr(0.8, 1.3)); o.position.set(cx + Math.cos(a) * r, y, cz + Math.sin(a) * r); o.rotation.y = rr(0, 6.28); g.add(o); }
+  linearize(g); }
+setTimeout(() => { if (!XMAS) return;
+  if (typeof enterStar === 'function') { const _e = enterStar; enterStar = (...a) => { const r = _e(...a); try { xmDecorate(stScene, 0, 8, 30, 24); } catch (_) { } return r; }; }
+  if (typeof enterTime === 'function') { const _e = enterTime; enterTime = (...a) => { const r = _e(...a); try { xmDecorate(twScene, 0, 0, 22, 16); } catch (_) { } return r; }; }
+  if (typeof enterThunder === 'function') { const _e = enterThunder; enterThunder = (...a) => { const r = _e(...a); try { xmDecorate(thScene, 0, 0, 22, 14); } catch (_) { } return r; }; }
+  if (typeof enterSun === 'function') { const _e = enterSun; enterSun = (...a) => { const r = _e(...a); try { xmDecorate(sunScene, 0, 0, 20, 12); } catch (_) { } return r; }; }
+  if (typeof enterPark === 'function') { const _e = enterPark; enterPark = (...a) => { const r = _e(...a); try { xmDecorate(pkScene, 0, 6, 30, 20, 0); } catch (_) { } return r; }; }
+  if (typeof enterTea === 'function') { const _e = enterTea; enterTea = (...a) => { const r = _e(...a); try { if (!teaScene.userData.xm) { teaScene.userData.xm = true; const g = new THREE.Group(); for (const [x, z] of [[-6, 4], [6, 4], [-6, -5], [3.5, -5.2]]) { const t = xmTree(1.1); t.position.set(x, 0, z); g.add(t); } const pt = xmGift(0.35); pt.position.set(0.5, 0.66, -1.4); g.add(pt); linearize(g); teaScene.add(g); } } catch (_) { } return r; }; }
+}, 0);
+// the scientists' house gets a little tree in the living room
+setTimeout(() => { if (!XMAS || typeof buildLab !== 'function') return; const _b = buildLab; buildLab = (...a) => { const was = LB.built; const r = _b(...a); if (!was && LB.built) try { const t = xmTree(9); t.position.set(LF2 + 201, 0, 9); linearize(t); LB.scene.add(t); LB.boxes.push({ x: LF2 + 201, z: 9, hx: 1.4, hz: 1.4, h: 22 }); } catch (_) { } return r; }; }, 0);
+// ---------- a winter evening sky (after the planet sets its own day sky) ----------
+const XNIGHT = { top: new THREE.Color(0x0e1e52), hor: new THREE.Color(0x3a5a9a), fog: new THREE.Color(0x2a3a6a).convertSRGBToLinear(), hemi: new THREE.Color(0xc8d8ff).convertSRGBToLinear(), moon: new THREE.Color(0xd8e4ff) };
+function xmNight() {
+  bubbleU.uTop.value.copy(XNIGHT.top); bubbleU.uHor.value.copy(XNIGHT.hor); scene.fog.color.copy(XNIGHT.fog);
+  hemi.color.copy(XNIGHT.hemi); hemi.intensity = 0.7; ambient.intensity = 0.34; sun.color.copy(XNIGHT.moon); sun.intensity = 1.4;
+  if (XM.moon) { const sd = bubbleU.uSun.value.clone().normalize(); XM.moon.position.copy(sd).multiplyScalar(R * 2.3); XM.moon.lookAt(0, 0, 0); XM.moon.rotateY(Math.PI); }
 }
-{ const _m = makePerson; let n = 0; makePerson = (...a) => spookify(_m(...a), n++ % 2 ? 'skeleton' : 'zombie'); }
-// ---------- webs, witches, ghosts, the moon ----------
-function webTex() { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 2.5;
-  const cx = 0, cy = 0, N = 9; for (let i = 0; i < N; i++) { const a = i / (N - 1) * Math.PI / 2; x.beginPath(); x.moveTo(cx, cy); x.lineTo(Math.cos(a) * 256, Math.sin(a) * 256); x.stroke(); }
-  for (let r = 30; r < 256; r += 30) { x.beginPath(); for (let i = 0; i < N; i++) { const a = i / (N - 1) * Math.PI / 2, rr2 = r + Math.sin(i * 1.7) * 6; const px = Math.cos(a) * rr2, py = Math.sin(a) * rr2; if (i) x.quadraticCurveTo(Math.cos(a - 0.1) * rr2 * 0.94, Math.sin(a - 0.1) * rr2 * 0.94, px, py); else x.moveTo(px, py); } x.stroke(); }
-  const t = new THREE.CanvasTexture(c); return t; }
-let SPK_WEB = null;
-function makeWeb(s) { if (!SPK_WEB) SPK_WEB = new THREE.MeshBasicMaterial({ map: webTex(), transparent: true, side: THREE.DoubleSide, depthWrite: false, opacity: 0.85 }); const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), SPK_WEB); return m; }
-function makeWitch() {
-  const g = new THREE.Group(), robe = mat(0x4a1a6a, { roughness: 0.8 }), hat = mat(0x1a1020, { roughness: 0.7 });
-  g.add(S(G.cone, robe, 0.45, 1.1, 0.45, 0, 0.75, 0)); g.add(S(G.sph, mat(0x8ad86a), 0.26, 0.26, 0.26, 0, 1.5, 0.05));
-  for (const x of [-0.09, 0.09]) g.add(S(G.sph, bmat(0x1a1a1a), 0.04, 0.05, 0.03, x, 1.54, 0.28)); g.add(S(G.cone, mat(0x7ac85a), 0.05, 0.14, 0.05, 0, 1.46, 0.32).rotateX(Math.PI / 2));
-  g.add(S(G.cyl, hat, 0.42, 0.04, 0.42, 0, 1.7, 0)); g.add(S(G.cone, hat, 0.24, 0.6, 0.24, 0, 2.0, -0.05).rotateX(-0.2)); g.add(S(G.cyl, mat(0xff8a1a), 0.25, 0.05, 0.25, 0, 1.76, 0));
-  for (let i = 0; i < 5; i++) g.add(S(G.box, mat(0xff8a2a), 0.03, 0.4, 0.03, -0.2 + i * 0.1, 1.45, -0.2));
-  const broom = S(G.cyl, mat(0x8a5a2b), 0.05, 2.4, 0.05, 0, 0.55, 0); broom.rotation.x = Math.PI / 2; g.add(broom);
-  const br = S(G.cone, mat(0xd8b060, { roughness: 1 }), 0.28, 0.6, 0.28, 0, 0.55, -1.4); br.rotation.x = -Math.PI / 2; g.add(br);
-  for (const x of [-0.35, 0.35]) { const a = S(G.cyl, mat(0x8ad86a), 0.05, 0.5, 0.05, x * 0.6, 1.0, 0.25); a.rotation.x = 1.1; g.add(a); }
-  return g;
-}
-function sphereOrbit(c, r, a) { const t1 = new V3().crossVectors(c, Math.abs(c.y) < 0.9 ? UP : new V3(1, 0, 0)).normalize(), t2 = new V3().crossVectors(c, t1), s = r / R; return c.clone().multiplyScalar(Math.cos(s)).addScaledVector(t1.multiplyScalar(Math.cos(a) * Math.sin(s)).addScaledVector(t2, Math.sin(a) * Math.sin(s)), 1).normalize(); }
-function buildSpooky() {
-  if (SPK.built) return; SPK.built = true;
-  // people that were already walking around become zombies and skeletons
-  let k = 0; critters.forEach(c => { if (c.type === 'person') spookify(c.mesh, k++ % 2 ? 'skeleton' : 'zombie'); });
-  // spider webs on the house walls (and some lamps)
-  const boxes = solids.filter(s => s.type === 'box' && s.hx > 1.2 && s.hz > 1.2 && s.top - s.p.length() > 2.5);
-  for (let i = 0; i < boxes.length && i < 90; i += Math.max(1, Math.floor(boxes.length / 90))) { const s = boxes[i]; const side = i % 4, ax = side < 2 ? s.az : s.ax, hl = side < 2 ? s.hz : s.hx, sg = side % 2 ? 1 : -1;
-    const w = makeWeb(rr(1.4, 2.4)); const h = Math.min(s.top - s.p.length() - 0.6, rr(2, 4)); w.position.copy(s.p).addScaledVector(ax, (hl + 0.06) * sg).addScaledVector(s.up, h); const look = w.position.clone().addScaledVector(ax, sg); w.up.copy(s.up); w.lookAt(look); w.rotateZ(Math.floor(rr(0, 4)) * Math.PI / 2); scene.add(w); }
-  // witches circling over every land
-  for (let i = 0; i < 9; i++) { const w = makeWitch(); linearize(w); scene.add(w); const c = i === 0 ? cityDir(0, 0) : (dirIn((i % 7) + (i > 6 ? 0 : 0), 0.7) || randDir()); SPK.witches.push({ w, c, r: rr(18, 34), a: rr(0, 6.28), h: rr(14, 28), sp: rr(0.25, 0.45) * (i % 2 ? 1 : -1), ph: rr(0, 6) }); }
-  // lots of floating ghosts
-  for (let i = 0; i < 28; i++) { const d = typeof hwSpot === 'function' ? hwSpot(i < 10 ? 0 : 1 + (i % 6), 60) : null; if (!d) continue; const g = hwGhost(rr(0.7, 1.1)); place(g, d, rr(0, 6.28), 1.2, scene); linearize(g); SPK.ghosts.push({ g, base: g.position.clone(), up: d.clone(), ph: rr(0, 6) }); }
-  // the moon
-  { const m = new THREE.Mesh(new THREE.SphereGeometry(14, 32, 16), new THREE.MeshBasicMaterial({ color: 0xfff8d8, fog: false })); SPK.moon = m; scene.add(m);
-    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: 0xfff0b0, transparent: true, opacity: 0.55, depthWrite: false, fog: false, blending: THREE.AdditiveBlending })); gl.scale.setScalar(90); m.add(gl);
-    for (const [x, y, r] of [[-4, 3, 2.5], [5, -2, 3], [1, 6, 1.6], [-2, -6, 2]]) m.add(S(G.sph, new THREE.MeshBasicMaterial({ color: 0xe8dcb0, fog: false }), r, r, 0.6, x, y, 13.2)); }
-}
-// ---------- night colours (after the planet sets its own day sky) ----------
-const NIGHT = { top: new THREE.Color(0x101a4a), hor: new THREE.Color(0x3a2a6a), fog: new THREE.Color(0x2a2458).convertSRGBToLinear(), hemi: new THREE.Color(0x9aa8ff).convertSRGBToLinear(), moon: new THREE.Color(0xc8d4ff) };
-{ const _u = updatePlanet; updatePlanet = (dt, t) => { _u(dt, t); spookyNight(); }; }
-function spookyNight() {
-  bubbleU.uTop.value.copy(NIGHT.top); bubbleU.uHor.value.copy(NIGHT.hor); scene.fog.color.copy(NIGHT.fog);
-  hemi.color.copy(NIGHT.hemi); hemi.intensity = 0.62; ambient.intensity = 0.3; sun.color.copy(NIGHT.moon); sun.intensity = 1.35;
-  if (SPK.moon) { const sd = bubbleU.uSun.value.clone().normalize(); SPK.moon.position.copy(sd).multiplyScalar(R * 2.3); SPK.moon.lookAt(0, 0, 0); SPK.moon.rotateY(Math.PI); }
-}
-fx.push(dt => {
-  if (!started || mode === 'attract') return true;
-  if (!SPK.built) { try { buildSpooky(); } catch (e) { console.error(e); SPK.built = true; } }
-  SPK.witches.forEach(o => { o.a += o.sp * dt * 30 / o.r; const d = sphereOrbit(o.c, o.r, o.a), n = sphereOrbit(o.c, o.r, o.a + 0.05 * Math.sign(o.sp)); o.w.position.copy(d).multiplyScalar(R + o.h + Math.sin(T * 1.5 + o.ph) * 1.2); orient(o.w, d, tangentToward(d, n)); o.w.rotateZ(Math.sin(T + o.ph) * 0.15); });
-  SPK.ghosts.forEach(o => { o.g.position.copy(o.base).addScaledVector(o.up, Math.sin(T * 1.6 + o.ph) * 0.4); o.g.rotateY(dt * 0.4); });
-  return true;
-});
-// the start screen (spinning planet) is at night too
-{ const _a = attract; attract = (...a) => { const r = _a(...a); try { spookyNight(); } catch (_) { } return r; }; }
+if (XMAS) { const _u = updatePlanet; updatePlanet = (dt, t) => { _u(dt, t); xmNight(); }; }
+if (XMAS) { const _a = attract; attract = (...a) => { const r = _a(...a); try { xmNight(); } catch (_) { } return r; }; }
+window.xmTest = n => { if (n === 1) { const it = XM.items.find(i => i.kind === 'gift'); if (it) player.pos.copy(it.g.position); } if (n === 2 && XM.big) player.pos.copy(XM.big.g.position).addScaledVector(XM.big.d, 1).addScaledVector(new V3(1, 0, 0), 6); };
 // ================= THE ELEMENT FAMILY 👪 =================
 // 5 minutes after you finished the game, a family of element monsters lands on your planet: the little brother
 // (WATER), the big brother (WIND), Mama (EARTH) and Papa (FIRE). They steal your powers (fireball, lightning, sword).
@@ -18490,7 +18556,7 @@ fx.push(dt => { if (!(mp3On() && !MP.host)) return true; MP3.ht = (MP3.ht || 0) 
 // The room creator's game is the world. Friends who join play in that world (same missions, same progress); their own
 // world is kept safe and comes back when they leave. Every change of a mission is sent to all players. The room code
 // stays the same, so you can come back to the same world later.
-const MPW_RE = /^modly-(quest(?!8$)\d+|secret\d+|family|god|teainv|halloween|visited|phone-read2?|thundermet|timemet|catspots|gatetold|spidertaken|spiderdoor|dragonburns|fishgift|farm|ccjet|myplanet|myfloor|folk|folkf|houses)$/;
+const MPW_RE = /^modly-(quest(?!8$)\d+|secret\d+|family|god|teainv|halloween|xmas|visited|phone-read2?|thundermet|timemet|catspots|gatetold|spidertaken|spiderdoor|dragonburns|fishgift|farm|ccjet|myplanet|myfloor|folk|folkf|houses)$/;
 const MPW = { applying: false };
 const MPW_OBJ = { 'modly-quest1': () => typeof QUEST !== 'undefined' ? QUEST : null, 'modly-quest2': () => typeof Q2 !== 'undefined' ? Q2 : null, 'modly-quest3': () => typeof Q3 !== 'undefined' ? Q3 : null, 'modly-quest4': () => typeof Q4 !== 'undefined' ? Q4 : null, 'modly-quest5': () => typeof Q5 !== 'undefined' ? Q5 : null, 'modly-quest6': () => typeof Q6 !== 'undefined' ? Q6 : null, 'modly-quest7': () => typeof Q7 !== 'undefined' ? Q7 : null, 'modly-quest10': () => typeof Q10 !== 'undefined' ? Q10 : null, 'modly-quest11': () => typeof Q11 !== 'undefined' ? Q11 : null, 'modly-quest12': () => typeof Q12 !== 'undefined' ? Q12 : null, 'modly-quest13': () => typeof Q13 !== 'undefined' ? Q13 : null, 'modly-quest14': () => typeof Q14 !== 'undefined' ? Q14 : null, 'modly-quest16': () => typeof Q16 !== 'undefined' ? Q16 : null, 'modly-quest17': () => typeof Q17 !== 'undefined' ? Q17 : null, 'modly-quest18': () => typeof Q18 !== 'undefined' ? Q18 : null, 'modly-quest19': () => typeof Q19 !== 'undefined' ? Q19 : null, 'modly-quest20': () => typeof Q20 !== 'undefined' ? Q20 : null, 'modly-quest21': () => typeof Q21 !== 'undefined' ? Q21 : null, 'modly-quest22': () => typeof Q22 !== 'undefined' ? Q22 : null, 'modly-quest23': () => typeof Q23 !== 'undefined' ? Q23 : null, 'modly-quest24': () => typeof Q24 !== 'undefined' ? Q24 : null, 'modly-quest25': () => typeof Q25 !== 'undefined' ? Q25 : null, 'modly-quest26': () => typeof Q26 !== 'undefined' ? Q26 : null, 'modly-quest27': () => typeof Q27 !== 'undefined' ? Q27 : null, 'modly-quest28': () => typeof Q28 !== 'undefined' ? Q28 : null, 'modly-quest29': () => typeof Q29 !== 'undefined' ? Q29 : null, 'modly-secret9': () => typeof S9 !== 'undefined' ? S9 : null, 'modly-secret15': () => typeof S15 !== 'undefined' ? S15 : null, 'modly-family': () => typeof FAM !== 'undefined' ? FAM : null, 'modly-god': () => typeof GOD !== 'undefined' ? GOD : null, 'modly-folk': () => typeof FOLK !== 'undefined' ? FOLK : null, 'modly-catspots': () => typeof catSpots !== 'undefined' ? catSpots : null };
 function mpwSnap() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (MPW_RE.test(k)) o[k] = localStorage.getItem(k); } return o; }
@@ -18500,6 +18566,7 @@ function mpwApply(k, v) {
     const f = MPW_OBJ[k], o = f && f(); if (o && v != null) { const n = JSON.parse(v); if (k === 'modly-quest21' && n.dug && typeof DG !== 'undefined') { DG.dug = new Set(n.dug); delete n.dug; } Object.assign(o, n); }
     if (k === 'modly-visited' && v && typeof visited !== 'undefined') JSON.parse(v).forEach(x => visited.add(x));
     if (k === 'modly-halloween' && v && typeof HW !== 'undefined') Object.assign(HW, JSON.parse(v));
+    if (k === 'modly-xmas' && v && typeof XM !== 'undefined') Object.assign(XM, JSON.parse(v));
     if (k === 'modly-quest8' && v && typeof Q8 !== 'undefined') { const n = JSON.parse(v); Q8.stage = n.stage; }
   } catch (e) { console.error(e); }
   MPW.applying = false;
